@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}All Reminders{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+    <h2 class="text-xl font-semibold">All Reminders</h2>
+    <a href="{% url 'reminder_create' %}"
+        class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">Add
+        Reminder</a>
+</div>
+
+{% if reminders %}
+<div class="grid gap-4 sm:grid-cols-2">
+    {% for r in reminders %}
+    <div class="bg-white rounded-lg shadow p-4 flex flex-col justify-between">
+        <div>
+            <h3 class="text-lg font-medium">{{ r.title }}</h3>
+            <p class="text-sm text-gray-600 mt-1">Reminds at: {{ r.remind_at|date:"M d, Y H:i" }}</p>
+            {% if r.description %}
+            <p class="mt-2 text-gray-800">{{ r.description }}</p>
+            {% endif %}
+        </div>
+        <div class="mt-4 flex gap-2">
+            <a href="{% url 'reminder_update' r.pk %}"
+                class="px-3 py-1.5 text-sm rounded-md border border-gray-300 hover:bg-gray-50">Edit</a>
+            <form action="{% url 'reminder_delete' r.pk %}" method="post"
+                onsubmit="return confirm('Delete this reminder?');">
+                {% csrf_token %}
+                <button class="px-3 py-1.5 text-sm rounded-md bg-red-600 text-white hover:bg-red-700">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-gray-600">No reminders yet. Create one!</p>
+{% endif %}
+
+<script>
+    window.REMINDERS = [
+        {% for r in reminders %}
+    { id: { { r.id } }, title: "{{ r.title|escapejs }}", when: "{{ r.remind_at|date:'c' }}", description: "{{ r.description|default:''|escapejs }}" },
+    {% endfor %}
+	];
+</script>
+{% endblock %}

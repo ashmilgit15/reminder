@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Delete Reminder{% endblock %}
+{% block content %}
+<a href="{% url 'reminder_list' %}" class="text-indigo-600 hover:underline">← Back to list</a>
+<div class="bg-white shadow rounded-lg p-6 mt-4">
+    <h2 class="text-xl font-semibold mb-2">Delete Reminder</h2>
+    <p class="text-gray-700">Are you sure you want to delete "{{ reminder.title }}"?</p>
+    <form method="post" class="mt-4 flex gap-2">
+        {% csrf_token %}
+        <button class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">Delete</button>
+        <a href="{% url 'reminder_list' %}"
+            class="px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50">Cancel</a>
+    </form>
+</div>
+{% endblock %}
